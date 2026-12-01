@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jammu District Heat Vulnerability &amp; Greening Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <!-- Top Control Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark" aria-hidden="true">☀️</div>
+      <div class="brand-text">
+        <h1 class="brand-title">Jammu District Heat Vulnerability &amp; Greening Atlas</h1>
+      </div>
+      <span id="freshness-pill" class="freshness-pill" title="Latest telemetry date">Updated: —</span>
+    </div>
+
+    <div class="topbar-center">
+      <div class="segmented-group" role="tablist" aria-label="Administrative Scale">
+        <button class="seg-btn active" data-level="block" id="btn-level-block">20 Blocks</button>
+        <button class="seg-btn" data-level="ulb" id="btn-level-ulb">8 ULBs</button>
+        <button class="seg-btn" data-level="ward" id="btn-level-ward">141 Wards</button>
+      </div>
+
+      <div class="metric-select-wrap">
+        <label for="metric-select" class="sr-only">Active Metric</label>
+        <select id="metric-select" class="top-select" aria-label="Active Metric">
+          <option value="hvi_score" selected>HVI Score (0–100)</option>
+          <option value="lst_c">Land Surface Temp (LST, °C)</option>
+          <option value="ndbi">Built-Up Index (NDBI)</option>
+          <option value="ndvi">Vegetation Index (NDVI)</option>
+          <option value="feels_like_c">Air Max / Feels-Like (°C)</option>
+          <option value="gpi_score">Greening Priority (GPI)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="scenario-wrap">
+        <label for="scenario-select" class="sr-only">Weather Scenario</label>
+        <select id="scenario-select" class="top-select" aria-label="Weather Scenario">
+          <option value="live" selected>Live Today (Automated)</option>
+          <option value="summer_peak">Summer Heatwave Peak (2026-06-10)</option>
+          <option value="history">Archived Date Picker</option>
+        </select>
+        <select id="history-date-select" class="top-select hidden" aria-label="Archived Date"></select>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="zone-search"
+          class="search-input"
+          placeholder="Search 20 Blocks, 8 ULBs, 141 Wards…"
+          autocomplete="off"
+          aria-label="Search administrative zones"
+        />
+        <div id="search-results" class="search-results hidden" role="listbox"></div>
+      </div>
+
+      <div class="export-wrap">
+        <button id="btn-download-toggle" class="btn-primary" type="button">
+          Download Dataset ▾
+        </button>
+        <div id="export-menu" class="export-menu hidden">
+          <div class="export-menu-header">Export Active Layer (<span id="export-layer-label">20 Blocks</span>)</div>
+          <button class="export-item" data-scope="snapshot" data-format="csv">Current Snapshot (.CSV)</button>
+          <button class="export-item" data-scope="snapshot" data-format="json">Current Snapshot (.JSON)</button>
+          <div class="export-divider"></div>
+          <button class="export-item" data-scope="history" data-format="csv">Full Historical Archive (.CSV)</button>
+          <button class="export-item" data-scope="history" data-format="json">Full Historical Archive (.JSON)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Collapsible Analytical Drawer -->
+    <aside id="left-drawer" class="left-drawer">
+      <button id="drawer-toggle" class="drawer-toggle" title="Collapse / Expand Panel" aria-label="Toggle analytical drawer">
+        ◀
+      </button>
+
+      <div class="drawer-scroll">
+        <!-- KPI Summary Strip -->
+        <section class="kpi-grid" aria-label="Layer Summary KPIs">
+          <div class="kpi-card">
+            <span class="kpi-label">Mean HVI</span>
+            <span class="kpi-value" id="kpi-mean-hvi">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Critical Zones</span>
+            <span class="kpi-value kpi-danger" id="kpi-critical-count">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Mean LST</span>
+            <span class="kpi-value" id="kpi-mean-lst">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">JMP-2032 Pace</span>
+            <span class="kpi-value kpi-sm" id="kpi-green-pace">—</span>
+          </div>
+        </section>
+
+        <!-- Selected Zone Inspector Card -->
+        <section class="panel-card" id="inspector-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="insp-name">Select a Zone on Map</h2>
+              <p class="panel-subtitle" id="insp-meta">Click any block, ULB, or ward polygon to inspect HVI drivers, Epoch Δ%, JMP-2032 benchmark &amp; native tree species.</p>
+            </div>
+            <span id="insp-tier-badge" class="tier-badge hidden">—</span>
+          </div>
+
+          <div id="insp-body" class="hidden">
+            <div class="hvi-hero">
+              <div>
+                <span class="hvi-hero-label">Composite HVI</span>
+                <div class="hvi-hero-score" id="insp-hvi-score">—</div>
+              </div>
+              <div class="hvi-hero-right">
+                <span class="hvi-hero-label">Green Priority (GPI)</span>
+                <div class="gpi-hero-score" id="insp-gpi-score">—</div>
+              </div>
+            </div>
+
+            <!-- 3-Pillar Progress Bars -->
+            <div class="pillars">
+              <div class="pillar-row">
+                <div class="pillar-top">
+                  <span>Exposure (40%)</span>
+                  <span id="insp-exp-val">—</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-exp" id="insp-exp-bar" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top">
+                  <span>Sensitivity (30%)</span>
+                  <span id="insp-sens-val">—</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-sens" id="insp-sens-bar" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top">
+                  <span>Cooling Deficit (30%)</span>
+                  <span id="insp-cool-val">—</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-cool" id="insp-cool-bar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diagnostic Sentence -->
+            <p class="diagnostic-box" id="insp-diagnostic"></p>
+
+            <!-- Raw Telemetry & Satellite Metrics -->
+            <div class="metrics-grid">
+              <div class="metric-cell"><span>LST (30m)</span><strong id="insp-lst">—</strong></div>
+              <div class="metric-cell"><span>Max / Feels</span><strong id="insp-temp">—</strong></div>
+              <div class="metric-cell"><span>Humidity</span><strong id="insp-hum">—</strong></div>
+              <div class="metric-cell"><span>NDVI (10m)</span><strong id="insp-ndvi">—</strong></div>
+              <div class="metric-cell"><span>NDBI (10m)</span><strong id="insp-ndbi">—</strong></div>
+              <div class="metric-cell"><span>Green Cover</span><strong id="insp-green">—</strong></div>
+              <div class="metric-cell"><span>Built-Up</span><strong id="insp-built">—</strong></div>
+              <div class="metric-cell"><span>Pop Density</span><strong id="insp-pop">—</strong></div>
+            </div>
+
+            <!-- Epoch Delta % -->
+            <div class="sub-section">
+              <div class="sub-header">
+                <span>Satellite Epoch Change (Δ%)</span>
+                <span class="epoch-tag" id="insp-epochs">2023-06 → 2025-06</span>
+              </div>
+              <div class="delta-badges" id="insp-deltas"></div>
+            </div>
+
+            <!-- Smart City Benchmark -->
+            <div class="sub-section">
+              <div class="sub-header">
+                <span>Smart City Benchmark (JMP-2032 / CRCAP)</span>
+              </div>
+              <div id="insp-benchmark-badge" class="benchmark-badge">—</div>
+              <p class="benchmark-note" id="insp-benchmark-note"></p>
+            </div>
+
+            <!-- Native Tree Plantation Recommendations -->
+            <div class="sub-section">
+              <div class="sub-header">
+                <span>Native Tree-Plantation Engine</span>
+                <span class="morph-tag" id="insp-morph">—</span>
+              </div>
+              <p class="intervention-text" id="insp-intervention"></p>
+              <div class="species-pills" id="insp-species"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Collapsible Top-10 Plantation Priority Zones (GPI) -->
+        <section class="panel-card">
+          <button class="collapsible-header" id="gpi-collapse-btn" type="button" aria-expanded="true">
+            <span>Top 10 Plantation Priority Zones (GPI)</span>
+            <span id="gpi-chevron">▾</span>
+          </button>
+          <div id="gpi-table-wrap" class="gpi-table-wrap">
+            <table class="gpi-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Zone</th>
+                  <th>GPI</th>
+                  <th>Green%</th>
+                  <th>Intervention</th>
+                </tr>
+              </thead>
+              <tbody id="gpi-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Map Canvas -->
+    <section class="map-stage" aria-label="Interactive Heat Vulnerability Map">
+      <div id="map"></div>
+
+      <!-- Unified Right-Side Control Stack -->
+      <div class="right-stack">
+        <!-- Top-Right Basemap & Layer Control -->
+        <div class="right-card control-card">
+          <div class="right-card-title">Basemap &amp; Layers</div>
+          <div class="radio-group">
+            <label class="radio-row">
+              <input type="radio" name="basemap" value="street" checked />
+              <span>Esri Street Map</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="basemap" value="satellite" />
+              <span>Esri Satellite</span>
+            </label>
+          </div>
+          <div class="control-divider"></div>
+          <label class="check-row">
+            <input type="checkbox" id="toggle-district-border" checked />
+            <span>Jammu District Border</span>
+          </label>
+          <button id="btn-zoom-urban-core" class="btn-urban-core hidden" type="button">
+            Zoom to Jammu Urban Core
+          </button>
+        </div>
+
+        <!-- Dynamic Legend Box directly beneath -->
+        <div class="right-card legend-card" id="legend-card">
+          <div class="right-card-title" id="legend-title">Heat Vulnerability Index (0–100)</div>
+          <div id="legend-items" class="legend-items"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js" crossorigin=""></script>
+  <script src="assets/js/hvi_engine.js"></script>
+  <script src="assets/js/export_manager.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
