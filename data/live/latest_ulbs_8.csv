@@ -1,9 +1,9 @@
 date,scenario_type,admin_level,zone_id,zone_name,parent_name,temp_max_c,feels_like_c,humidity_pct,lst_c,ndvi,ndbi,green_cover_pct,builtup_cover_pct,pop_density_km2,exposure_idx,sensitivity_idx,cooling_deficit_idx,hvi_score,hvi_tier,green_balance_status,gpi_score
-2026-12-05,live,ulb,ULB_001,Jourian MC,Jammu District,16.5,15.8,78,42.88,0.2204,0.0461,45.24,78.73,,34.7,50.0,96.4,57.8,High,Lagging,60.1
-2026-12-05,live,ulb,ULB_002,Akhnoor MC,Jammu District,16.9,16.1,82,43.20,0.3186,0.0159,67.14,60.67,,30.1,50.0,0.0,27.0,Low,Lagging,34.8
-2026-12-05,live,ulb,ULB_003,Khour MC,Jammu District,17.2,15.9,76,45.00,0.2408,0.0698,51.89,84.80,,72.1,50.0,76.3,66.8,High,Lagging,77.9
-2026-12-05,live,ulb,ULB_004,Jammu Municipal Corporation,Jammu District,16.8,16.4,75,42.10,0.3076,0.0088,60.04,58.21,,20.8,50.0,10.8,26.5,Low,Lagging,25.7
-2026-12-05,live,ulb,ULB_005,Ghou Manhasan MC,Jammu District,17.7,17.2,74,41.44,0.3042,0.0078,64.54,61.44,,30.0,50.0,14.1,31.2,Low,Lagging,19.2
-2026-12-05,live,ulb,ULB_006,R.S. Pura MC,Jammu District,17.2,16.9,77,43.54,0.2193,0.0445,36.92,73.69,,64.9,50.0,97.4,70.2,High,Lagging,67.8
-2026-12-05,live,ulb,ULB_007,Bishnah MC,Jammu District,17.0,16.5,77,42.90,0.2718,0.0330,57.77,70.27,,43.6,50.0,45.9,46.2,Moderate,Lagging,45.2
-2026-12-05,live,ulb,ULB_008,Arnia MC,Jammu District,17.1,17.1,76,43.46,0.2167,0.0490,41.49,78.20,,70.5,50.0,100.0,73.2,High,Lagging,67.7
+2026-12-06,live,ulb,ULB_001,Jourian MC,Jammu District,19.3,18.0,72,42.88,0.2204,0.0461,45.24,78.73,,40.0,50.0,96.4,59.9,High,Lagging,60.1
+2026-12-06,live,ulb,ULB_002,Akhnoor MC,Jammu District,19.2,17.7,78,43.20,0.3186,0.0159,67.14,60.67,,23.7,50.0,0.0,24.5,Low,Lagging,34.8
+2026-12-06,live,ulb,ULB_003,Khour MC,Jammu District,19.9,18.5,68,45.00,0.2408,0.0698,51.89,84.80,,84.1,50.0,76.3,71.6,High,Lagging,77.9
+2026-12-06,live,ulb,ULB_004,Jammu Municipal Corporation,Jammu District,19.2,18.4,77,42.10,0.3076,0.0088,60.04,58.21,,20.3,50.0,10.8,26.3,Low,Lagging,25.7
+2026-12-06,live,ulb,ULB_005,Ghou Manhasan MC,Jammu District,20.2,19.4,75,41.44,0.3042,0.0078,64.54,61.44,,30.0,50.0,14.1,31.2,Low,Lagging,19.2
+2026-12-06,live,ulb,ULB_006,R.S. Pura MC,Jammu District,20.0,19.4,77,43.54,0.2193,0.0445,36.92,73.69,,71.4,50.0,97.4,72.8,High,Lagging,67.8
+2026-12-06,live,ulb,ULB_007,Bishnah MC,Jammu District,19.3,18.4,77,42.90,0.2718,0.0330,57.77,70.27,,41.0,50.0,45.9,45.2,Moderate,Lagging,45.2
+2026-12-06,live,ulb,ULB_008,Arnia MC,Jammu District,19.7,18.9,74,43.46,0.2167,0.0490,41.49,78.20,,63.8,50.0,100.0,70.5,High,Lagging,67.7
