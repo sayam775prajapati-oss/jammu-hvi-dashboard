@@ -79,3 +79,11 @@ date,scenario_type,admin_level,zone_id,zone_name,parent_name,temp_max_c,feels_li
 2026-12-11,live,ulb,ULB_006,R.S. Pura MC,Jammu District,15.5,15.7,95,43.54,0.2193,0.0445,36.92,73.69,,52.9,50.0,97.4,65.4,High,Lagging,67.8
 2026-12-11,live,ulb,ULB_007,Bishnah MC,Jammu District,15.2,15.4,95,42.90,0.2718,0.0330,57.77,70.27,,33.2,50.0,45.9,42.1,Moderate,Lagging,45.2
 2026-12-11,live,ulb,ULB_008,Arnia MC,Jammu District,15.0,15.2,94,43.46,0.2167,0.0490,41.49,78.20,,42.6,50.0,100.0,62.1,High,Lagging,67.7
+2026-12-12,live,ulb,ULB_001,Jourian MC,Jammu District,17.3,15.5,81,42.88,0.2204,0.0461,45.24,78.73,,34.7,50.0,96.4,57.8,High,Lagging,60.1
+2026-12-12,live,ulb,ULB_002,Akhnoor MC,Jammu District,17.0,16.1,83,43.20,0.3186,0.0159,67.14,60.67,,31.5,50.0,0.0,27.6,Low,Lagging,34.8
+2026-12-12,live,ulb,ULB_003,Khour MC,Jammu District,18.5,16.7,81,45.00,0.2408,0.0698,51.89,84.80,,85.7,50.0,76.3,72.2,High,Lagging,77.9
+2026-12-12,live,ulb,ULB_004,Jammu Municipal Corporation,Jammu District,16.8,15.9,83,42.10,0.3076,0.0088,60.04,58.21,,13.1,50.0,10.8,23.5,Low,Lagging,25.7
+2026-12-12,live,ulb,ULB_005,Ghou Manhasan MC,Jammu District,18.1,17.8,82,41.44,0.3042,0.0078,64.54,61.44,,30.0,50.0,14.1,31.2,Low,Lagging,19.2
+2026-12-12,live,ulb,ULB_006,R.S. Pura MC,Jammu District,17.6,16.5,88,43.54,0.2193,0.0445,36.92,73.69,,54.4,50.0,97.4,66.0,High,Lagging,67.8
+2026-12-12,live,ulb,ULB_007,Bishnah MC,Jammu District,17.1,16.1,89,42.90,0.2718,0.0330,57.77,70.27,,36.4,50.0,45.9,43.3,Moderate,Lagging,45.2
+2026-12-12,live,ulb,ULB_008,Arnia MC,Jammu District,17.3,16.0,87,43.46,0.2167,0.0490,41.49,78.20,,49.2,50.0,100.0,64.7,High,Lagging,67.7
