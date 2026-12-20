@@ -1,21 +1,21 @@
 date,scenario_type,admin_level,zone_id,zone_name,parent_name,temp_max_c,feels_like_c,humidity_pct,lst_c,ndvi,ndbi,green_cover_pct,builtup_cover_pct,pop_density_km2,exposure_idx,sensitivity_idx,cooling_deficit_idx,hvi_score,hvi_tier,green_balance_status,gpi_score
-2026-12-19,live,block,BLK_001,Akhnoor,Jammu District,16.4,14.8,69,43.52,0.3518,0.0236,76.71,68.19,,47.2,50.0,41.2,46.2,Moderate,Lagging,55.0
-2026-12-19,live,block,BLK_002,Arnia,Jammu District,17.8,15.7,69,44.80,0.2148,0.0935,35.30,87.22,,84.8,50.0,91.6,76.4,Critical,Lagging,79.3
-2026-12-19,live,block,BLK_003,Bhalwal,Jammu District,16.6,14.6,66,40.63,0.3904,0.0060,84.21,58.96,,19.7,50.0,27.0,31.0,Low,Lagging,30.1
-2026-12-19,live,block,BLK_004,Bhalwal Brahmana,Jammu District,16.7,15.4,70,41.87,0.3587,0.0067,75.41,59.02,,39.2,50.0,38.6,42.3,Moderate,Lagging,42.5
-2026-12-19,live,block,BLK_005,Bishnah,Jammu District,17.3,15.2,71,43.90,0.2541,0.0751,51.49,83.79,,67.5,50.0,77.2,65.1,High,Lagging,68.6
-2026-12-19,live,block,BLK_006,Chowki Choura,Jammu District,15.9,14.2,63,40.35,0.4636,-0.0099,94.62,49.91,,8.7,50.0,0.0,18.5,Low,Lagging,20.0
-2026-12-19,live,block,BLK_007,Dansal,Jammu District,17.2,14.9,60,40.25,0.4131,0.0183,90.54,63.68,,23.8,50.0,18.6,30.1,Low,Lagging,24.9
-2026-12-19,live,block,BLK_008,Kharah Balli,Jammu District,16.7,14.8,68,41.05,0.4219,0.0090,90.94,56.52,,26.0,50.0,15.4,30.0,Low,Lagging,29.6
-2026-12-19,live,block,BLK_009,Khour,Jammu District,17.9,16.2,66,41.40,0.3554,0.0099,70.38,60.69,,47.0,50.0,39.9,45.8,Moderate,Lagging,39.5
-2026-12-19,live,block,BLK_010,Maira Mandrian,Jammu District,15.8,14.2,67,40.61,0.4409,-0.0066,85.43,52.27,,11.3,50.0,8.4,22.0,Low,Lagging,24.4
-2026-12-19,live,block,BLK_011,Mandal Phallain,Jammu District,17.5,16.0,73,43.15,0.2375,0.0366,49.79,74.66,,63.3,50.0,83.3,65.3,High,Lagging,65.0
-2026-12-19,live,block,BLK_012,Marh,Jammu District,17.5,16.5,72,41.78,0.3239,0.0056,64.40,58.88,,52.6,50.0,51.5,51.5,Moderate,Lagging,45.7
-2026-12-19,live,block,BLK_013,Mathwar,Jammu District,16.8,14.5,60,39.65,0.4569,-0.0096,91.42,48.54,,7.6,50.0,2.5,18.8,Low,Lagging,15.7
-2026-12-19,live,block,BLK_014,Miran Sahib,Jammu District,17.4,15.5,71,43.70,0.2157,0.0843,34.50,85.44,,72.2,50.0,91.3,71.3,High,Lagging,71.4
-2026-12-19,live,block,BLK_015,Nagrota,Jammu District,17.3,15.3,66,40.94,0.3950,0.0156,83.11,61.98,,33.3,50.0,25.3,35.9,Moderate,Lagging,31.8
-2026-12-19,live,block,BLK_016,Pargwal,Jammu District,17.6,16.2,72,43.46,0.1921,0.0653,31.51,84.24,,75.0,50.0,100.0,75.0,Critical,Lagging,72.3
-2026-12-19,live,block,BLK_017,R.S. Pura,Jammu District,17.4,15.5,71,44.26,0.2171,0.0724,38.08,84.73,,73.3,50.0,90.8,71.6,High,Lagging,75.2
-2026-12-19,live,block,BLK_018,Samwan,Jammu District,17.2,15.4,68,40.07,0.4557,-0.0251,92.98,38.66,,18.7,50.0,2.9,23.3,Low,On Track,18.9
-2026-12-19,live,block,BLK_019,Satwari,Jammu District,16.6,14.7,70,41.29,0.3739,-0.0052,74.19,51.70,,23.0,50.0,33.0,34.1,Low,On Track,36.6
-2026-12-19,live,block,BLK_020,Suchetgarh,Jammu District,17.9,16.0,72,45.24,0.2114,0.1001,35.80,91.65,,93.5,50.0,92.9,80.3,Critical,Lagging,82.9
+2026-12-20,live,block,BLK_001,Akhnoor,Jammu District,16.8,15.6,73,43.52,0.3518,0.0236,76.71,68.19,,49.9,50.0,41.2,47.3,Moderate,Lagging,55.0
+2026-12-20,live,block,BLK_002,Arnia,Jammu District,16.9,15.6,69,44.80,0.2148,0.0935,35.30,87.22,,75.8,50.0,91.6,72.8,High,Lagging,79.3
+2026-12-20,live,block,BLK_003,Bhalwal,Jammu District,16.2,14.9,69,40.63,0.3904,0.0060,84.21,58.96,,14.5,50.0,27.0,28.9,Low,Lagging,30.1
+2026-12-20,live,block,BLK_004,Bhalwal Brahmana,Jammu District,16.8,15.3,71,41.87,0.3587,0.0067,75.41,59.02,,29.5,50.0,38.6,38.4,Moderate,Lagging,42.5
+2026-12-20,live,block,BLK_005,Bishnah,Jammu District,16.7,16.0,73,43.90,0.2541,0.0751,51.49,83.79,,70.9,50.0,77.2,66.5,High,Lagging,68.6
+2026-12-20,live,block,BLK_006,Chowki Choura,Jammu District,16.9,15.5,61,40.35,0.4636,-0.0099,94.62,49.91,,17.7,50.0,0.0,22.1,Low,Lagging,20.0
+2026-12-20,live,block,BLK_007,Dansal,Jammu District,16.8,15.7,62,40.25,0.4131,0.0183,90.54,63.68,,26.7,50.0,18.6,31.3,Low,Lagging,24.9
+2026-12-20,live,block,BLK_008,Kharah Balli,Jammu District,17.7,16.3,71,41.05,0.4219,0.0090,90.94,56.52,,39.2,50.0,15.4,35.3,Moderate,Lagging,29.6
+2026-12-20,live,block,BLK_009,Khour,Jammu District,17.2,15.8,70,41.40,0.3554,0.0099,70.38,60.69,,34.4,50.0,39.9,40.7,Moderate,Lagging,39.5
+2026-12-20,live,block,BLK_010,Maira Mandrian,Jammu District,16.6,15.8,69,40.61,0.4409,-0.0066,85.43,52.27,,24.8,50.0,8.4,27.4,Low,Lagging,24.4
+2026-12-20,live,block,BLK_011,Mandal Phallain,Jammu District,17.1,16.4,78,43.15,0.2375,0.0366,49.79,74.66,,62.3,50.0,83.3,64.9,High,Lagging,65.0
+2026-12-20,live,block,BLK_012,Marh,Jammu District,17.3,16.7,74,41.78,0.3239,0.0056,64.40,58.88,,49.6,50.0,51.5,50.3,Moderate,Lagging,45.7
+2026-12-20,live,block,BLK_013,Mathwar,Jammu District,17.1,16.2,63,39.65,0.4569,-0.0096,91.42,48.54,,23.2,50.0,2.5,25.0,Low,Lagging,15.7
+2026-12-20,live,block,BLK_014,Miran Sahib,Jammu District,16.6,15.7,73,43.70,0.2157,0.0843,34.50,85.44,,67.2,50.0,91.3,69.3,High,Lagging,71.4
+2026-12-20,live,block,BLK_015,Nagrota,Jammu District,16.6,15.6,65,40.94,0.3950,0.0156,83.11,61.98,,29.5,50.0,25.3,34.4,Low,Lagging,31.8
+2026-12-20,live,block,BLK_016,Pargwal,Jammu District,16.8,16.0,71,43.46,0.1921,0.0653,31.51,84.24,,65.4,50.0,100.0,71.2,High,Lagging,72.3
+2026-12-20,live,block,BLK_017,R.S. Pura,Jammu District,16.6,15.7,73,44.26,0.2171,0.0724,38.08,84.73,,68.4,50.0,90.8,69.6,High,Lagging,75.2
+2026-12-20,live,block,BLK_018,Samwan,Jammu District,18.2,16.9,71,40.07,0.4557,-0.0251,92.98,38.66,,33.0,50.0,2.9,29.1,Low,On Track,18.9
+2026-12-20,live,block,BLK_019,Satwari,Jammu District,16.3,15.0,67,41.29,0.3739,-0.0052,74.19,51.70,,18.0,50.0,33.0,32.1,Low,On Track,36.6
+2026-12-20,live,block,BLK_020,Suchetgarh,Jammu District,16.8,15.3,73,45.24,0.2114,0.1001,35.80,91.65,,76.0,50.0,92.9,73.3,High,Lagging,82.9
